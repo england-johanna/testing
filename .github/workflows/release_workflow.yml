@@ -1,0 +1,19 @@
+name: Trigger workflow in argus-docker in release
+
+on:
+  release:
+    types: ["released"]
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dump GitHub context
+        env:
+          GITHUB_CONTEXT: ${{ toJson(github) }}
+        run: |
+          echo "$GITHUB_CONTEXT"
+      - name: Echo release information
+        run: |
+            echo ${{ github.event.repo_name }}
+            echo ${{ github.event.release.release.tag_name }}
