@@ -15,5 +15,5 @@ jobs:
           echo "$GITHUB_CONTEXT"
       - name: Echo release information
         run: |
-            echo ${{ github.event.repo_name }}
-            echo ${{ github.event.release.release.tag_name }}
+            echo ${{ github.event.repository.name }}
+            echo ${{ github.event.release.tag_name }}
