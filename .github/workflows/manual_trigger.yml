@@ -14,5 +14,5 @@ jobs:
         run: |
           echo "USER_INFO=$(gh api /users/${{ github.actor }})" >> "$GITHUB_ENV"
       - run: |
-          echo $USER_INFO
+          echo ${USER_INFO[name]}
           
