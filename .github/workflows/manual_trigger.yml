@@ -1,0 +1,14 @@
+name: Regenerate ER model
+
+on: workflow_dispatch
+
+jobs:
+  regenerate-er-model:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - run: |
+          echo ${{ github.actor }}
+          gh api /users/${{ github.actor }}
