@@ -18,3 +18,4 @@ jobs:
             echo "${{ fromJson(env.USER_INFO).email }}"
           else
             echo "${{ github.actor }}@users.noreply.github.com"
+          fi
