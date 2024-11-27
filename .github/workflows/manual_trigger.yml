@@ -12,6 +12,6 @@ jobs:
       - env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
         run: |
-          echo "USER_INFO=$(gh api /users/ragnhildbodsberg)" >> "$GITHUB_ENV"
+          echo "USER_INFO=$(gh api /users/${{ github.actor }})" >> "$GITHUB_ENV"
       - run: |
-          echo ${{ fromJson(env.USER_INFO).name }}
+          echo ${{ fromJson(env.USER_INFO).name || github.actor }}
