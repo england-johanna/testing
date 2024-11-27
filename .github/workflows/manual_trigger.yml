@@ -9,6 +9,8 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - run: |
+      - env:
+          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+        run: |
           echo ${{ github.actor }}
           gh api /users/${{ github.actor }}
