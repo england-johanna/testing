@@ -1,4 +1,9 @@
-from testing.testing import calculate_diff, calculate_quotient, calculate_sum
+from testing.testing import (
+    calculate_diff,
+    calculate_power,
+    calculate_quotient,
+    calculate_sum,
+)
 
 
 def test_simple():
@@ -11,3 +16,7 @@ def test_calculate_diff():
 
 def test_calculate_quotient():
     assert calculate_quotient(8, 2) == 4
+
+
+def test_calculate_power():
+    assert calculate_power(2, 2) == 4
