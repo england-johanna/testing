@@ -61,11 +61,6 @@ jobs:
           path: |
             reports/**/*
 
-      - name: SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@v5
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-
   upload-pr-number-parent-sha:
     name: Save PR number and parent SHA in artifact
     runs-on: ubuntu-latest
