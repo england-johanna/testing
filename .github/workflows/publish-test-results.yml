@@ -50,7 +50,7 @@ jobs:
         if: github.event.workflow_run.event == 'pull_request' && hashFiles('artifacts/extra/parent_name') != ''
         run: | 
           pr_number=$(cat artifacts/extra/parent_name)
-          re='^[a-zA-Z0-9/._-]+$'
+          re='^[a-zA-Z0-9\/\.\_\-]+$'
           if [[ $parent_name =~ $re ]] ; then
             echo "PARENT_NAME=$parent_name" >> $GITHUB_ENV
           fi
