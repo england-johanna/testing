@@ -68,6 +68,7 @@ jobs:
     env:
       PR_NUMBER: ${{ github.event.number }}
       PARENT_SHA: ${{ github.event.pull_request.base.sha }}
+      PARENT_NAME: ${{ github.event.pull_request.base.label }}
     steps:
       - name: Make PR number file
         run: |
@@ -76,7 +77,10 @@ jobs:
       - name: Make parent SHA file
         run: |
           echo $PARENT_SHA > ./extra/parent_sha
-      - name: Upload PR number file and parent SHA file
+      - name: Make parent name file
+        run: |
+          echo $PARENT_NAME > ./extra/parent_name
+      - name: Upload PR info files
         uses: actions/upload-artifact@v4
         with:
           name: extra

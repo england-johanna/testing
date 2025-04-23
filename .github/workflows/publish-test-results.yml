@@ -37,8 +37,36 @@ jobs:
              unzip -d "$name" "$name.zip"
            done
 
-      - name: SonarQube Scan
+      - name: Read PR number file
+        if: github.event.workflow_run.event == 'pull_request' && ${{ hashFiles('artifacts/extra/pr_number') != '' }}
+        run: | 
+          pr_number=$(cat artifacts/extra/pr_number)
+          re='^[0-9]+$'
+          if [[ $pr_number =~ $re ]] ; then
+            echo "PR_NUMBER=$pr_number" >> $GITHUB_ENV
+          fi
+
+      - name: Read parent name file
+        if: github.event.workflow_run.event == 'pull_request' && ${{ hashFiles('artifacts/extra/parent_name') != '' }}
+        run: | 
+          pr_number=$(cat artifacts/extra/parent_name)
+          re='^[a-zA-Z0-9/._-]+$'
+          if [[ $parent_name =~ $re ]] ; then
+            echo "PARENT_NAME=$parent_name" >> $GITHUB_ENV
+          fi
+
+      - name: SonarQube Scan for Pull Request
         uses: SonarSource/sonarqube-scan-action@v5
+        if: github.event.workflow_run.event == 'pull_request'
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.pullrequest.key=${{ env.PR_NUMBER }} -Dsonar.pullrequest.branch=${{ github.event.workflow_run.head_branch }} -Dsonar.pullrequest.base=${{ env.PARENT_NAME }}
+
+      - name: SonarQube Scan for Push
+        uses: SonarSource/sonarqube-scan-action@v5
+        if: github.event.workflow_run.event == 'push' 
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
    
