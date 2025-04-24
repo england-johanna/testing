@@ -51,7 +51,7 @@ jobs:
         run: | 
           parent_name=$(cat artifacts/extra/parent_name)
           re='^[0-9a-zA-Z._\/\-]+$'
-          if [[ $pr_number =~ $re ]] ; then
+          if [[ $parent_name =~ $re ]] ; then
             echo "PARENT_NAME=$parent_name" >> $GITHUB_ENV
           fi
 
