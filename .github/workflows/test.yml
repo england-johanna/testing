@@ -62,13 +62,13 @@ jobs:
             reports/**/*
 
   upload-pr-number-parent-sha:
-    name: Save PR number and parent SHA in artifact
+    name: Save extra PR info in artifact
     runs-on: ubuntu-latest
     if: ${{ github.event.number && always() }}
     env:
       PR_NUMBER: ${{ github.event.number }}
       PARENT_SHA: ${{ github.event.pull_request.base.sha }}
-      PARENT_NAME: ${{ github.event.pull_request.base.label }}
+      PARENT_NAME: ${{ github.base_ref }}
     steps:
       - name: Make PR number file
         run: |
