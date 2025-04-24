@@ -50,7 +50,10 @@ jobs:
         if: github.event.workflow_run.event == 'pull_request' && hashFiles('artifacts/extra/parent_name') != ''
         run: | 
           parent_name=$(cat artifacts/extra/parent_name)
-          echo "PARENT_NAME=$parent_name" >> $GITHUB_ENV
+          re='^[0-9a-zA-Z._/\-]+$'
+          if [[ $pr_number =~ $re ]] ; then
+            echo "PARENT_NAME=$parent_name" >> $GITHUB_ENV
+          fi
 
       - name: SonarQube Scan for Pull Request
         uses: SonarSource/sonarqube-scan-action@v5
