@@ -65,7 +65,7 @@ jobs:
             -Dsonar.pullrequest.key=${{ env.PR_NUMBER }} -Dsonar.pullrequest.branch=${{ github.event.workflow_run.head_branch }} -Dsonar.pullrequest.base=${{ env.PARENT_NAME }}
 
       - name: SonarQube Scan for Push
-        uses: SonarSource/sonarqube-scan-action@v5
+        uses: SonarSource/sonarqube-scan-action@v6
         if: github.event.workflow_run.event == 'push' 
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
