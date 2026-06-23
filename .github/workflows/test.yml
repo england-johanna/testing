@@ -61,7 +61,7 @@ jobs:
             reports/**/*
 
       - name: Upload coverage reports to Codecov
-        if: always()
+        if: always() && github.repository_owner == 'johannaengland'
         uses: codecov/codecov-action@v7
         with:
           fail_ci_if_error: true
