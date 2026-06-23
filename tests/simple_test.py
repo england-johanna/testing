@@ -6,7 +6,7 @@ from testing.testing import (
 )
 
 
-def test_simple():
+def test_calculate_sum():
     assert calculate_sum(1, 2) == 3
 
 
