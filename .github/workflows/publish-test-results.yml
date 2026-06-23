@@ -1,4 +1,4 @@
-name: Publish coverage results
+name: Publish test results
 
 on:
   workflow_run:
@@ -13,15 +13,6 @@ jobs:
     if: github.event.workflow_run.conclusion != 'skipped' && github.repository_owner == 'johannaengland'
 
     steps:
-      # Checking out the repo is necessary codecov/codecov-action@v5 to work properly
-      # Codecov requires source code to process the coverage file and generate coverage
-      # reports
-      - name: Checkout Code
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.workflow_run.head_sha }}
-          fetch-depth: 0
-
       - name: Download and Extract Artifacts
         env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
@@ -34,39 +25,12 @@ jobs:
            do
              IFS=$'\t' read name url <<< "$artifact"
              gh api $url > "$name.zip"
-             unzip -d "$name" "$name.zip"
+             unzip -o -d "$name" "$name.zip"
            done
 
-      - name: Read PR number file
-        if: github.event.workflow_run.event == 'pull_request' && hashFiles('artifacts/extra/pr_number') != ''
-        run: | 
-          pr_number=$(cat artifacts/extra/pr_number)
-          re='^[0-9]+$'
-          if [[ $pr_number =~ $re ]] ; then
-            echo "PR_NUMBER=$pr_number" >> $GITHUB_ENV
-          fi
-
-      - name: Read parent name file
-        if: github.event.workflow_run.event == 'pull_request' && hashFiles('artifacts/extra/parent_name') != ''
-        run: | 
-          parent_name=$(cat artifacts/extra/parent_name)
-          re='^[0-9a-zA-Z._\/\-]+$'
-          if [[ $parent_name =~ $re ]] ; then
-            echo "PARENT_NAME=$parent_name" >> $GITHUB_ENV
-          fi
-
-      - name: SonarQube Scan for Pull Request
-        uses: SonarSource/sonarqube-scan-action@v6
-        if: github.event.workflow_run.event == 'pull_request'
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      - name: "Publish test results"
+        uses: EnricoMi/publish-unit-test-result-action@v2
         with:
-          args: >
-            -Dsonar.pullrequest.key=${{ env.PR_NUMBER }} -Dsonar.pullrequest.branch=${{ github.event.workflow_run.head_branch }} -Dsonar.pullrequest.base=${{ env.PARENT_NAME }}
-
-      - name: SonarQube Scan for Push
-        uses: SonarSource/sonarqube-scan-action@v6
-        if: github.event.workflow_run.event == 'push' 
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-   
+          commit: ${{ github.event.workflow_run.head_sha }}
+          check_name: "Test results"
+          files: artifacts/**/*-results.xml
